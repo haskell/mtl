@@ -26,7 +26,7 @@ and creating co-routines.
 
 The Continuation monad represents computations in continuation-passing style
 (CPS).
-In continuation-passing style function result is not returned,
+In continuation-passing style, the function result is not returned,
 but instead is passed to another function,
 received as a parameter (continuation).
 Computations are built up from sequences
@@ -91,7 +91,7 @@ Calculating length of a list continuation-style:
 >calculateLength :: [a] -> Cont r Int
 >calculateLength l = return (length l)
 
-Here we use @calculateLength@ by making it to pass its result to @print@:
+Here we use @calculateLength@ by making it pass its result to @print@:
 
 >main = do
 >  runCont (calculateLength "123") print
@@ -108,7 +108,7 @@ It is possible to chain 'Cont' blocks with @>>=@.
 -}
 
 {- $callCCExample
-This example gives a taste of how escape continuations work, shows a typical
+This example gives a taste of how escape continuations work and shows a typical
 pattern for their usage.
 
 >-- Returns a string depending on the length of the name parameter.
@@ -134,7 +134,7 @@ Here is what this example does:
 binds @exit@ to the continuation.
 
 3. Validates @name@.
-This approach illustrates advantage of using 'Control.Monad.Cont.Class.callCC' over @return@.
+This approach illustrates the advantage of using 'Control.Monad.Cont.Class.callCC' over @return@.
 We pass the continuation to @validateName@,
 and interrupt execution of the @Cont@ block from /inside/ of @validateName@.
 
@@ -185,5 +185,5 @@ The early exit behavior of 'Control.Monad.Cont.Class.callCC' can be leveraged to
 >   when (null name) $ beginning (attempts + 1)
 >   liftIO $ putStrLn $ "Welcome, " ++ name ++ "!"
 
-Calling @beggining@ will interrupt execution of the block, skipping the welcome message, which will be printed only once at the very end of the loop.
+Calling @beginning@ will interrupt execution of the block, skipping the welcome message, which will be printed only once at the very end of the loop.
 -}

@@ -34,7 +34,7 @@ and creating co-routines.
 
 The Continuation monad represents computations in continuation-passing style
 (CPS).
-In continuation-passing style function result is not returned,
+In continuation-passing style, the function result is not returned,
 but instead is passed to another function,
 received as a parameter (continuation).
 Computations are built up from sequences
@@ -95,12 +95,12 @@ class Monad m => MonadCont (m :: Type -> Type) where
     {- | @callCC@ (call-with-current-continuation)
     calls a function with the current continuation as its argument.
     Provides an escape continuation mechanism for use with Continuation monads.
-    Escape continuations allow to abort the current computation and return
+    Escape continuations allow one to abort the current computation and return
     a value immediately.
     They achieve a similar effect to 'Control.Monad.Error.Class.throwError'
     and 'Control.Monad.Error.Class.catchError'
     within an 'Control.Monad.Except.Except' monad.
-    Advantage of this function over calling @return@ is that it makes
+    The advantage of this function over calling @return@ is that it makes
     the continuation explicit,
     allowing more flexibility and better control
     (see examples in "Control.Monad.Cont").
